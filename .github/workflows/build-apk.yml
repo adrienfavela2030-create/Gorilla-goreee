@@ -1,0 +1,39 @@
+name: GORRILA GORE APK Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Import Project
+        run: |
+          godot --headless --editor --path . --import
+
+      - name: Build Android APK
+        run: |
+          mkdir -p builds
+          godot --headless --path . \
+            --export-release "Android" \
+            builds/GORRILA-GORE.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GORRILA-GORE-APK
+          path: builds/GORRILA-GORE.apk
