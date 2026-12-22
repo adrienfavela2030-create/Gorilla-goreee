@@ -1,0 +1,10 @@
+name: GORRILA GORE
+includes:
+  - Godot 4 project configuration
+  - Main lobby scene
+  - VR player scene and OpenXR action map
+  - Player movement and hand-contact locomotion
+  - Desktop keyboard movement for testing
+  - Procedural lobby and portal geometry
+  - Android APK build workflow for Meta Quest
+  - Project README and setup instructions
